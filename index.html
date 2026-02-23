@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEGACY | Modern Streetwear</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+          <a href="#" class="logo">LEGACY</a>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#new-arrivals" class="nav-link">New</a></li>
+          <li><a href="#shop" class="nav-link">Shop</a></li>
+          <li><a href="#collections" class="nav-link">Collections</a></li>
+          <li><a href="#editorial" class="nav-link">Editorial</a></li>
+          <li><a href="#footer" class="nav-link">About</a></li>
+        </ul>
+        <div class="nav-right">
+          <button class="nav-icon" id="searchBtn"><i class="fas fa-search"></i></button>
+          <button class="nav-icon" id="loginBtn"><i class="fas fa-user"></i></button>
+          <button class="nav-icon cart-btn" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-bar" id="searchBar">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <button onclick="closeSearch()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+      <div class="login-content">
+        <button class="close-modal" onclick="closeLogin()"><i class="fas fa-times"></i></button>
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="text" placeholder="Username" required />
+          <input type="password" placeholder="Password" required />
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <p id="loginStatus" style="text-align:center;margin-top:10px;"></p>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Cart (<span id="cartItemCount">0</span>)</h3>
+        <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Subtotal:</span> <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary checkout-btn">Checkout</button>
+      </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Hero Section -->
+    <section class="hero hero-legacy" id="collections">
+      <div class="hero-content">
+        <p class="hero-subtitle">Limited Edition Online Exclusive</p>
+        <h1 class="hero-title"><span class="script-font">The</span><br />Legacy Capsule</h1>
+        <p class="hero-tagline">From '08 To Infinity</p>
+        <button class="btn btn-primary" onclick="scrollToSection('legacy-products')">Shop The Collection</button>
+      </div>
+    </section>
+    <!-- Shop Legacy Capsule -->
+    <section class="products-section" id="shop">
+      <div class="container">
+        <h2 class="section-title">Shop The Legacy Capsule</h2>
+        <div class="products-grid" id="legacy-products">
+          <!-- Products injected via JS -->
+        </div>
+      </div>
+    </section>
+    <!-- Featured Person Section -->
+    <section class="featured-person" id="editorial">
+      <div class="featured-content">
+        <p class="featured-label">Introducing</p>
+        <h2 class="featured-name">Nate Robinson</h2>
+        <p class="featured-role">Curated by @naterobinson</p>
+        <button
+          class="btn btn-outline"
+          onclick="scrollToSection('nate-products')"
+        >
+          Explore The Edit
+        </button>
+      </div>
+    </section>
+    
+
+    <section class="products-section">
+      <div class="container">
+        <h2 class="section-title">Shop Nate's Edit</h2>
+        <div class="products-grid" id="nate-products">
+          <!-- Products injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="new-arrivals">
+      <div class="container">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="products-grid" id="new-products">
+          <!-- Products injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section best-sellers">
+      <div class="container">
+        <h2 class="section-title">Best Sellers</h2>
+        <div class="products-grid" id="bestsellers-products">
+          <!-- Products injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#">New Arrivals</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">Clothing</a></li>
+              <li><a href="#">Accessories</a></li>
+              <li><a href="#">Sale</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Size Guide</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 LEGACY. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
